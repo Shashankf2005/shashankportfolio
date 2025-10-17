@@ -1,38 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+/* Reset and base styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Animated Gradient Background */
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: linear-gradient(-45deg, #6a11cb, #2575fc, #6a11cb, #2575fc);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #222;
+  transition: background 0.5s, color 0.5s;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Dark mode background override */
+.App.dark-mode {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f0f0f0;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+
+.nav-container {
+  max-width: 960px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.nav-links li {
+  color: #eee;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links li:hover {
+  color: #ffd700;
+}
+
+.toggle-btn {
+  background-color: #ffd700;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.toggle-btn:hover {
+  background-color: #e6c200;
+  box-shadow: 0 6px 18px rgba(230, 194, 0, 0.6);
+}
+
+/* Section Styling */
+.section {
+  background: rgba(255, 255, 255, 0.85);
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  text-align: left;
+  color: #222;
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+}
+
+.App.dark-mode .section {
+  background: rgba(20, 20, 20, 0.85);
+  color: #ddd;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 1 !important;
+  animation-name: fadeIn;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  } to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Headings */
+.section h2 {
+  font-size: 2.1rem;
+  margin-bottom: 18px;
+  color: #222;
+}
+
+.App.dark-mode .section h2 {
+  color: #ffd700;
+}
+
+.highlight {
+  color: #2575fc;
+}
+
+.App.dark-mode .highlight {
+  color: #ffd700;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #555;
+}
+
+.App.dark-mode .subtitle {
+  color: #ccc;
+}
+
+/* Profile Photo */
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2575fc;
+  box-shadow: 0 0 15px #2575fcaa;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.07);
+}
+
+/* Lists */
+.custom-list {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.custom-list li {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.custom-list a {
+  color: #2575fc;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-weight: 600;
+}
+
+.custom-list a:hover {
+  color: #0056b3;
+}
+
+.App.dark-mode .custom-list a {
+  color: #ffd700;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 22px 15px;
+  font-size: 14px;
+  background: rgba(0,0,0,0.2);
+  color: #ddd;
+  margin-top: auto;
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .section {
+    margin: 40px 20px;
+    padding: 30px 20px;
   }
 }
